@@ -1,105 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apna-Safar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apna Safar</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  margin: 0;
-  padding: 20px;
-  text-align: center;
-}
-header {
-  background: #087e45;
-  color: white;
-  padding: 20px;
-  border-radius: 15px;
-}
-.card {
-  background: white;
-  padding: 20px;
-  margin-top: 18px;
-  border-radius: 15px;
-}
-button {
-  background: #087e45;
-  color: white;
-  border: 0;
-  padding: 13px 20px;
-  margin: 8px;
-  border-radius: 8px;
-  font-size: 16px;
-}
-input {
-  width: 90%;
-  padding: 12px;
-  margin: 9px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  box-sizing: border-box;
-}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:15px}
+header{background:#087e45;color:white;padding:25px;text-align:center;border-radius:18px}
+.card{background:white;padding:20px;margin-top:15px;border-radius:15px}
+button{background:#087e45;color:white;border:0;padding:14px;border-radius:10px;margin:5px;font-size:16px}
+input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+h2{text-align:center}
+small{color:#555}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🛺 Apna-Safar</h1>
-<p>आपका अपना ई-रिक्शा साथी</p>
-<p>Bareilly, Uttar Pradesh</p>
+<h1>🛺 Apna Safar</h1>
+<p>आपका अपना सफर साथी</p>
+<p>बरेली, उत्तर प्रदेश</p>
 </header>
 
 <div class="card">
-<h2>Passenger और Driver</h2>
-<button onclick="showPassenger()">Passenger</button>
-<button onclick="showDriver()">Driver</button>
+<center>
+<button onclick="show('passenger')">यात्री</button>
+<button onclick="show('driver')">ड्राइवर</button>
+</center>
+<p><small>डेमो ऐप — वास्तविक बुकिंग अभी उपलब्ध नहीं है।</small></p>
 </div>
 
-<div class="card" id="booking">
-<h2>Book Your E-Rickshaw</h2>
-<input id="pickup" placeholder="Pickup Location">
-<input id="drop" placeholder="Drop Location">
-<button onclick="bookRide()">Book Auto</button>
-<p id="message"></p>
+<div class="card" id="passenger">
+<h2>अपनी सवारी बुक करें</h2>
+<form onsubmit="book(event)">
+<input id="pickup" placeholder="कहां से जाना है?" required>
+<input id="drop" placeholder="कहां जाना है?" required>
+<select id="vehicle">
+<option>ई-रिक्शा</option>
+<option>ऑटो रिक्शा</option>
+</select>
+<input type="tel" placeholder="मोबाइल नंबर" pattern="[0-9]{10}" required>
+<button type="submit">डेमो बुकिंग करें</button>
+</form>
+<p id="result"></p>
 </div>
 
-<div class="card" id="driver" style="display:none">
-<h2>Driver Dashboard</h2>
-<p>Welcome Driver!</p>
-<button onclick="acceptRide()">Accept Ride</button>
-<p id="driverMessage"></p>
+<div class="card" id="driver" hidden>
+<h2>ड्राइवर रजिस्ट्रेशन</h2>
+<form onsubmit="register(event)">
+<input placeholder="ड्राइवर का नाम" required>
+<input type="tel" placeholder="मोबाइल नंबर" pattern="[0-9]{10}" required>
+<input placeholder="वाहन नंबर" required>
+<select>
+<option>ई-रिक्शा</option>
+<option>ऑटो रिक्शा</option>
+</select>
+<button type="submit">डेमो रजिस्ट्रेशन</button>
+</form>
+<p id="driverResult"></p>
 </div>
 
 <script>
-function showPassenger() {
- document.getElementById("booking").style.display="block";
- document.getElementById("driver").style.display="none";
+function show(role){
+document.getElementById('passenger').hidden=role!=='passenger';
+document.getElementById('driver').hidden=role!=='driver';
 }
-
-function showDriver() {
- document.getElementById("booking").style.display="none";
- document.getElementById("driver").style.display="block";
+function book(e){
+e.preventDefault();
+document.getElementById('result').textContent=
+'डेमो यात्रा: '+document.getElementById('pickup').value+
+' से '+document.getElementById('drop').value+
+' | '+document.getElementById('vehicle').value+
+'। अभी किसी ड्राइवर को बुकिंग नहीं भेजी गई है।';
 }
-
-function bookRide() {
- let p=document.getElementById("pickup").value;
- let d=document.getElementById("drop").value;
-
- if(!p || !d) {
-  alert("Pickup और Drop भरें");
-  return;
- }
-
- document.getElementById("message").innerText =
- "Booking request: "+p+" से "+d;
-}
-
-function acceptRide() {
- document.getElementById("driverMessage").innerText =
- "Ride accepted!";
+function register(e){
+e.preventDefault();
+document.getElementById('driverResult').textContent=
+'डेमो फॉर्म पूरा हुआ। वास्तविक रजिस्ट्रेशन अभी उपलब्ध नहीं है।';
 }
 </script>
 

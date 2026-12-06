@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apna-Safar</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+header {
+  background: #087e45;
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin-top: 18px;
+  border-radius: 15px;
+}
+button {
+  background: #087e45;
+  color: white;
+  border: 0;
+  padding: 13px 20px;
+  margin: 8px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+input {
+  width: 90%;
+  padding: 12px;
+  margin: 9px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛺 Apna-Safar</h1>
+<p>आपका अपना ई-रिक्शा साथी</p>
+<p>Bareilly, Uttar Pradesh</p>
+</header>
+
+<div class="card">
+<h2>Passenger और Driver</h2>
+<button onclick="showPassenger()">Passenger</button>
+<button onclick="showDriver()">Driver</button>
+</div>
+
+<div class="card" id="booking">
+<h2>Book Your E-Rickshaw</h2>
+<input id="pickup" placeholder="Pickup Location">
+<input id="drop" placeholder="Drop Location">
+<button onclick="bookRide()">Book Auto</button>
+<p id="message"></p>
+</div>
+
+<div class="card" id="driver" style="display:none">
+<h2>Driver Dashboard</h2>
+<p>Welcome Driver!</p>
+<button onclick="acceptRide()">Accept Ride</button>
+<p id="driverMessage"></p>
+</div>
+
+<script>
+function showPassenger() {
+ document.getElementById("booking").style.display="block";
+ document.getElementById("driver").style.display="none";
+}
+
+function showDriver() {
+ document.getElementById("booking").style.display="none";
+ document.getElementById("driver").style.display="block";
+}
+
+function bookRide() {
+ let p=document.getElementById("pickup").value;
+ let d=document.getElementById("drop").value;
+
+ if(!p || !d) {
+  alert("Pickup और Drop भरें");
+  return;
+ }
+
+ document.getElementById("message").innerText =
+ "Booking request: "+p+" से "+d;
+}
+
+function acceptRide() {
+ document.getElementById("driverMessage").innerText =
+ "Ride accepted!";
+}
+</script>
+
+</body>
+</html>
